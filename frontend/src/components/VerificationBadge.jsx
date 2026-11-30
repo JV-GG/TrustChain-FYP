@@ -6,7 +6,7 @@ import { BAND } from '../lib/risk';
  * Trust badge pill: "Verified · 10".
  *
  * Props:
- * - badge: 'VERIFIED' | 'CAUTION' | 'UNVERIFIED' | 'FLAGGED'
+ * - badge: 'VERIFIED' | 'CAUTION' | 'UNVERIFIED' | 'FLAGGED' | 'UNAVAILABLE'
  * - score: number (0-100), shown after the label when present
  * - reason: string, used as the hover title
  * - size: 'sm' | 'lg'

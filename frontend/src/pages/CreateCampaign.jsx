@@ -16,6 +16,7 @@ const PRECHECK_COPY = {
   CAUTION: 'Your wallet will launch with a caution badge',
   UNVERIFIED: 'Your wallet will launch unverified',
   FLAGGED: 'Your wallet is flagged',
+  UNAVAILABLE: 'Your wallet could not be checked right now',
 };
 
 export default function CreateCampaign() {
@@ -248,7 +249,9 @@ export default function CreateCampaign() {
                 <>
                   <h2 className="m-0 text-base font-semibold">{PRECHECK_COPY[precheck.badge] || PRECHECK_COPY.UNVERIFIED}</h2>
                   <p className="m-0 text-sm leading-relaxed text-[var(--ink-2)]">
-                    Risk {precheck.score} of 100. The badge follows your wallet history, so it can move after launch.
+                    {precheck.badge === 'UNAVAILABLE'
+                      ? 'Etherscan did not respond, so your wallet has no score yet. You can still launch, and the badge will appear once the check succeeds.'
+                      : `Risk ${precheck.score} of 100. The badge follows your wallet history, so it can move after launch.`}
                     {precheck.badge === 'FLAGGED' && ' Flagged campaigns cannot take donations.'}
                   </p>
                 </>

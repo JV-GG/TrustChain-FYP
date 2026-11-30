@@ -52,7 +52,7 @@ export default function Home() {
   const featured = [...open].sort((a, b) => scoreOf(a) - scoreOf(b)).slice(0, 3);
 
   // Hero shows a real report: the lowest-risk open campaign that has finished scoring
-  const example = featured.find((c) => verifications[c.id]?.report);
+  const example = featured.find((c) => verifications[c.id]?.report && verifications[c.id]?.badge !== 'UNAVAILABLE');
   const exampleV = example ? verifications[example.id] : null;
 
   return (

@@ -11,6 +11,7 @@ export const BAND = {
   CAUTION: { label: 'Caution', tone: 'tone-caution', color: 'var(--amber)' },
   UNVERIFIED: { label: 'Unverified', tone: 'tone-unverified', color: 'var(--ink-2)' },
   FLAGGED: { label: 'Flagged', tone: 'tone-flagged', color: 'var(--red)' },
+  UNAVAILABLE: { label: 'Unavailable', tone: 'tone-outline', color: 'var(--ink-3)' },
 };
 
 /** Parses the risk engine's "+25 Risk" impact string into points. */

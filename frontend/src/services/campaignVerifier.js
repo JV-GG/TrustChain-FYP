@@ -10,8 +10,8 @@ const verificationCache = new Map();
  * @param {string} [etherscanApiKey] - Optional Etherscan API key
  * @returns {Promise<{
  *   verified: boolean,
- *   badge: 'VERIFIED' | 'CAUTION' | 'UNVERIFIED' | 'FLAGGED',
- *   score: number,
+ *   badge: 'VERIFIED' | 'CAUTION' | 'UNVERIFIED' | 'FLAGGED' | 'UNAVAILABLE',
+ *   score: number|null,
  *   riskLevel: string,
  *   reason: string
  * }>}
@@ -37,6 +37,18 @@ export async function verifyCampaign(ownerAddress, etherscanApiKey) {
     
     // The risk engine already runs the blacklist check; reuse its result
     const riskReport = await analyseWallet(ownerAddress, apiKey);
+
+    // Wallet history could not be read: do not score it, and do not cache so the next visit retries
+    if (riskReport?.dataUnavailable) {
+      return {
+        verified: false,
+        badge: 'UNAVAILABLE',
+        score: null,
+        riskLevel: 'UNKNOWN',
+        reason: 'Could not verify the owner wallet right now',
+        report: riskReport,
+      };
+    }
 
     const isBlacklisted = riskReport?.isBlacklisted || false;
     const score = riskReport?.score ?? 0;
@@ -91,10 +103,10 @@ export async function verifyCampaign(ownerAddress, etherscanApiKey) {
     console.error('Campaign verification error:', error);
     const fallbackResult = {
       verified: false,
-      badge: 'CAUTION',
-      score: 30,
-      riskLevel: 'MEDIUM',
-      reason: 'Verification service temporary warning — proceed with caution',
+      badge: 'UNAVAILABLE',
+      score: null,
+      riskLevel: 'UNKNOWN',
+      reason: 'Could not verify the owner wallet right now',
     };
     return fallbackResult;
   }

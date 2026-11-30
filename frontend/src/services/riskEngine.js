@@ -99,6 +99,9 @@ export async function analyseWallet(address, etherscanApiKey, network = 'sepolia
     blacklistDetails,
     network,
     dataError,
+    // Etherscan failed and the local darklist has no record, so the score would only
+    // describe an empty wallet. Pages show a warning instead of this score.
+    dataUnavailable: Boolean(dataError) && !blacklistDetails.isBlacklisted,
   };
 }
 

@@ -479,6 +479,12 @@ export default function CampaignDetail() {
         </div>
       </div>
 
+      {!isVerifying && badgeType === 'UNAVAILABLE' && (
+        <Notice tone="pending" title="Creator wallet not checked">
+          Could not verify the owner wallet right now. Reload the page to try again, and give with care until it is checked.
+        </Notice>
+      )}
+
       {!isVerifying && badgeType === 'FLAGGED' && (
         <Notice tone="error" title="This creator's wallet is flagged">
           {verification?.reason}. Donations to this campaign are blocked.

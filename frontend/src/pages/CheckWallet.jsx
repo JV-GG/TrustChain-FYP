@@ -171,7 +171,13 @@ export default function CheckWallet() {
         </div>
       )}
 
-      {report && !loading && (
+      {report?.dataUnavailable && !loading && (
+        <Notice tone="error" title="Wallet data unavailable">
+          We could not read this wallet's history from Etherscan, so no score was given. Please try again later.
+        </Notice>
+      )}
+
+      {report && !report.dataUnavailable && !loading && (
         <>
           <section aria-label="Result" className="grid gap-5 items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
             <div className="card p-7 flex flex-col gap-[22px]">
