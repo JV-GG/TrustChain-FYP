@@ -122,7 +122,7 @@ export default function News() {
 
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-3 items-center justify-between">
-          <div role="group" aria-label="Topic" className="seg">
+          <div role="group" aria-label="Topic" className="seg chips">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
@@ -135,21 +135,21 @@ export default function News() {
               </button>
             ))}
           </div>
-          <label className="field-group flex-[0_1_360px] min-w-[240px]">
+          <label className="field-group flex-[0_1_360px] min-w-[240px] max-sm:flex-auto max-sm:w-full">
             <SearchIcon />
             <span className="sr-only">Search news</span>
             <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search ETH, exploit, regulation…" />
           </label>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <label className="sr-only" htmlFor="impact">Impact</label>
-          <select id="impact" value={selectedImpact} onChange={(e) => setSelectedImpact(e.target.value)} className="field w-auto min-h-11 text-sm pr-8">
+          <select id="impact" value={selectedImpact} onChange={(e) => setSelectedImpact(e.target.value)} className="field w-full sm:w-auto min-h-11 text-sm pr-8">
             <option value="all">Any impact</option>
             <option value="high">High impact only</option>
             <option value="medium">Standard only</option>
           </select>
           <label className="sr-only" htmlFor="sort">Sort</label>
-          <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="field w-auto min-h-11 text-sm pr-8">
+          <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="field w-full sm:w-auto min-h-11 text-sm pr-8">
             <option value="latest">Latest first</option>
             <option value="impact">Highest impact first</option>
           </select>
@@ -182,7 +182,7 @@ export default function News() {
               className="grid rounded-2xl overflow-hidden no-underline bg-[var(--invert-bg)] text-[var(--invert-ink)]"
               style={{ gridTemplateColumns: lead.image ? 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))' : 'minmax(0, 46rem)' }}
             >
-              <div className="p-7 sm:p-9 flex flex-col gap-4 justify-between min-h-[260px] max-w-[46rem]">
+              <div className="p-6 sm:p-9 flex flex-col gap-4 justify-between sm:min-h-[260px] max-w-[46rem]">
                 <div className="flex gap-2.5 items-center flex-wrap">
                   <span className="badge tone-flagged">High impact</span>
                   <span className="text-[13px] text-[var(--invert-ink-2)]">
@@ -206,7 +206,7 @@ export default function News() {
               {rest.map((item) => (
                 <article
                   key={item.id}
-                  className="grid gap-x-6 gap-y-2 px-6 py-5 items-start bg-[var(--surface)]"
+                  className="grid gap-x-4 sm:gap-x-6 gap-y-2 px-4 py-4 sm:px-6 sm:py-5 items-start bg-[var(--surface)]"
                   style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}
                 >
                   <div className="flex flex-col gap-1.5 min-w-0">

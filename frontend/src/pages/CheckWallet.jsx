@@ -115,7 +115,9 @@ export default function CheckWallet() {
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <div role="group" aria-label="Network" className="seg self-start">
+        <div className="flex items-center justify-between gap-3 sm:justify-start">
+          <span id="network-label" className="text-[13px] font-semibold text-[var(--ink-2)]">Network</span>
+          <div role="group" aria-labelledby="network-label" className="seg">
           {[
             ['sepolia', 'Sepolia'],
             ['mainnet', 'Mainnet'],
@@ -124,9 +126,11 @@ export default function CheckWallet() {
               {label}
             </button>
           ))}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <label className="field-group flex-[1_1_420px] min-h-14">
+        {/* Address and Analyse share one row on phones too, like a search bar */}
+        <div className="flex gap-2.5 sm:flex-wrap">
+          <label className="field-group flex-[1_1_0] min-w-0 sm:flex-[1_1_420px] min-h-14">
             <span className="sr-only">Wallet address</span>
             <input
               type="text"
@@ -144,13 +148,19 @@ export default function CheckWallet() {
                   setInputAddress(connectedAddress);
                   setErrorMsg('');
                 }}
-                className="link bg-transparent border-0 cursor-pointer text-[13px] font-[inherit] min-h-11 whitespace-nowrap"
+                aria-label="Use my wallet"
+                className="link bg-transparent border-0 cursor-pointer text-[13px] font-[inherit] min-h-11 min-w-11 whitespace-nowrap inline-flex items-center justify-center gap-1.5"
               >
-                Use my wallet
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:hidden">
+                  <rect x="3" y="6" width="18" height="13" rx="2" />
+                  <path d="M16 12.5h2" />
+                  <path d="M3 9h15V6" />
+                </svg>
+                <span className="max-sm:hidden">Use my wallet</span>
               </button>
             )}
           </label>
-          <button type="submit" disabled={loading} className="btn btn-primary btn-xl min-h-14">
+          <button type="submit" disabled={loading} className="btn btn-primary btn-xl min-h-14 shrink-0 max-sm:px-[18px]">
             {loading ? (
               <>
                 <Spinner />
@@ -180,7 +190,7 @@ export default function CheckWallet() {
       {report && !report.dataUnavailable && !loading && (
         <>
           <section aria-label="Result" className="grid gap-5 items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
-            <div className="card p-7 flex flex-col gap-[22px]">
+            <div className="card p-5 sm:p-7 flex flex-col gap-5 sm:gap-[22px]">
               <div className="flex justify-between items-center gap-3 flex-wrap">
                 <span className="text-sm font-semibold text-[var(--ink-2)]">Risk score</span>
                 <div className="flex gap-2 flex-wrap">
@@ -190,7 +200,7 @@ export default function CheckWallet() {
               </div>
               <p className="mono text-xs text-[var(--ink-3)] break-all m-0">{checkedAddress}</p>
               <div className="flex items-baseline gap-2">
-                <span className="text-[88px] font-bold tracking-[-0.05em] leading-[0.9]" style={{ color: BAND[band].color }}>
+                <span className="text-[72px] sm:text-[88px] font-bold tracking-[-0.05em] leading-[0.9]" style={{ color: BAND[band].color }}>
                   {report.score}
                 </span>
                 <span className="text-lg text-[var(--ink-3)]">/ 100</span>
@@ -216,7 +226,7 @@ export default function CheckWallet() {
               {report.signals.map((s) => {
                 const pts = signalPoints(s);
                 return (
-                  <div key={s.name} className="grid gap-3.5 items-start px-6 py-4 border-b border-[var(--rule-soft)]" style={{ gridTemplateColumns: '20px minmax(0, 1fr) 52px' }}>
+                  <div key={s.name} className="grid gap-3.5 items-start px-5 sm:px-6 py-4 border-b border-[var(--rule-soft)]" style={{ gridTemplateColumns: '20px minmax(0, 1fr) 52px' }}>
                     {s.isWarning ? (
                       <AlertIcon size={18} className="text-[var(--red)] mt-0.5" />
                     ) : (
@@ -245,7 +255,7 @@ export default function CheckWallet() {
               {report.transactions.length === 0 ? (
                 <p className="m-0 p-8 text-center text-sm text-[var(--ink-3)]">No transactions found for this wallet.</p>
               ) : (
-                <table className="ledger min-w-[620px]">
+                <table className="ledger ledger-stack min-w-[620px]">
                   <thead>
                     <tr>
                       <th scope="col">Tx hash</th>
@@ -268,15 +278,15 @@ export default function CheckWallet() {
                       const ageDays = Math.floor((Date.now() / 1000 - Number(tx.timeStamp || Date.now() / 1000)) / 86400);
                       return (
                         <tr key={tx.hash}>
-                          <td>
+                          <td className="max-sm:order-1 max-sm:col-span-2">
                             <a href={`${EXPLORER[report.network]}/tx/${tx.hash}`} target="_blank" rel="noreferrer" className="link mono text-[13px] font-normal">
                               {shortAddr(tx.hash, 6, 4)} ↗
                             </a>
                           </td>
-                          <td className="text-[var(--ink-2)]">{outgoing ? 'Out' : 'In'}</td>
-                          <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap">{counterparty ? shortAddr(counterparty) : 'Contract creation'}</td>
-                          <td className="num font-semibold">{valueEth.toFixed(4)} ETH</td>
-                          <td className="num text-[var(--ink-3)]">{ageDays > 0 ? `${ageDays} d` : 'Today'}</td>
+                          <td className="text-[var(--ink-2)] max-sm:order-3 max-sm:text-[13px]">{outgoing ? 'Out' : 'In'}</td>
+                          <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap max-sm:order-4">{counterparty ? shortAddr(counterparty) : 'Contract creation'}</td>
+                          <td className="num font-semibold max-sm:order-2">{valueEth.toFixed(4)} ETH</td>
+                          <td className="num text-[var(--ink-3)] max-sm:order-5 max-sm:text-[13px]">{ageDays > 0 ? `${ageDays} d` : 'Today'}</td>
                         </tr>
                       );
                     })}

@@ -103,15 +103,19 @@ export function Progress({ percent, tone }) {
 /** Row of figures separated by hairline rules; wraps on narrow screens. */
 export function StatStrip({ items, className = '' }) {
   // Explicit column counts keep every row full, so the 1px gaps read as clean dividers at any width
-  const cols = items.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
+  // Two columns even on phones (an odd last cell spans both), so figures read as a compact grid instead of a long stack
+  const cols = items.length === 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'sm:grid-cols-3' : '';
   return (
-    <div className={`card overflow-hidden grid grid-cols-1 gap-px bg-[var(--rule-soft)] ${cols} ${className}`}>
-      {items.map((item) => (
-        <div key={item.label} className="bg-[var(--surface)] px-6 py-5 flex flex-col gap-1">
+    <div className={`card overflow-hidden grid grid-cols-2 gap-px bg-[var(--rule-soft)] ${cols} ${className}`}>
+      {items.map((item, i) => (
+        <div
+          key={item.label}
+          className={`bg-[var(--surface)] px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col gap-1 min-w-0 ${items.length % 2 && i === items.length - 1 ? 'max-sm:col-span-2' : ''}`}
+        >
           <span className="text-[13px] text-[var(--ink-3)]">{item.label}</span>
-          <span className={`text-[26px] font-bold tracking-[-0.02em] ${item.accent ? 'text-[var(--accent)]' : ''}`}>
+          <span className={`text-[20px] sm:text-[26px] font-bold tracking-[-0.02em] ${item.accent ? 'text-[var(--accent)]' : ''}`}>
             {item.value}
-            {item.unit && <span className={`text-[15px] ml-1 ${item.accent ? '' : 'text-[var(--ink-2)]'}`}>{item.unit}</span>}
+            {item.unit && <span className={`text-[13px] sm:text-[15px] ml-1 ${item.accent ? '' : 'text-[var(--ink-2)]'}`}>{item.unit}</span>}
           </span>
           {item.note && <span className="text-[13px] text-[var(--ink-3)]">{item.note}</span>}
         </div>

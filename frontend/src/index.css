@@ -429,6 +429,67 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 999px; }
 
+/* ── Phone layouts (below Tailwind's sm breakpoint) ──
+   Unlayered on purpose: unlayered rules beat Tailwind's layered utilities, so these
+   can override a desktop grid or table without !important. Page gutter is 16px here. */
+@media (max-width: 639.98px) {
+  /* Swipe row: one card at a time, with the next one peeking in */
+  .rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+
+  /* Filter chips: one scrolling row of pills, edge to edge, fading out on the right */
+  .seg.chips {
+    flex-wrap: nowrap;
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 2px 16px;
+    gap: 8px;
+    overflow-x: auto;
+    background: transparent;
+    border-radius: 0;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .seg.chips::-webkit-scrollbar { display: none; }
+  .seg.chips .seg-item {
+    flex: none;
+    min-height: 44px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: none;
+  }
+  .seg.chips .seg-item[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .seg.chips .seg-item[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+
+  /* Ledger tables become two-line rows: cells are placed with order-* / col-span-* per table */
+  .ledger-stack { min-width: 0; }
+  .ledger-stack thead { display: none; }
+  .ledger-stack, .ledger-stack tbody { display: block; }
+  .ledger-stack tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .ledger-stack tbody tr:last-child { border-bottom: 0; }
+  .ledger-stack td { padding: 0; border: 0; min-width: 0; }
+  .ledger-stack td[data-label]::before { content: attr(data-label) " "; color: var(--ink-3); font-weight: 400; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

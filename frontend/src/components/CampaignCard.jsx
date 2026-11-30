@@ -12,7 +12,7 @@ export default function CampaignCard({ camp, vData, showDescription = true }) {
   return (
     <Link
       to={`/campaigns/${camp.id}`}
-      className="card card-link flex flex-col gap-4 p-[22px] no-underline text-[var(--ink)]"
+      className="card card-link flex flex-col gap-3 p-4 sm:gap-4 sm:p-[22px] no-underline text-[var(--ink)]"
     >
       <div className="flex justify-between items-center gap-2">
         <span className="mono text-xs text-[var(--ink-3)] truncate">
@@ -25,10 +25,10 @@ export default function CampaignCard({ camp, vData, showDescription = true }) {
         )}
       </div>
 
-      <div className={`flex flex-col gap-1.5 ${showDescription ? 'min-h-[76px]' : 'min-h-[50px]'}`}>
+      <div className={`flex flex-col gap-1.5 ${showDescription ? 'sm:min-h-[76px]' : 'sm:min-h-[50px]'}`}>
         <span className="text-lg font-semibold tracking-[-0.02em] leading-snug line-clamp-2">{camp.title}</span>
         {showDescription && (
-          <span className="text-sm leading-normal text-[var(--ink-2)] line-clamp-2">{camp.description}</span>
+          <span className="text-sm leading-normal text-[var(--ink-2)] line-clamp-1 sm:line-clamp-2">{camp.description}</span>
         )}
       </div>
 
@@ -74,7 +74,7 @@ export function LaunchTile() {
   return (
     <Link
       to="/create"
-      className="card-link flex flex-col justify-center gap-2.5 p-[22px] min-h-[200px] rounded-[14px] border border-dashed border-[var(--rule-strong)] no-underline text-[var(--ink)]"
+      className="card-link flex flex-col justify-center gap-2 sm:gap-2.5 p-4 sm:p-[22px] min-h-[140px] sm:min-h-[200px] rounded-[14px] border border-dashed border-[var(--rule-strong)] no-underline text-[var(--ink)]"
     >
       <span className="w-10 h-10 rounded-[10px] bg-[var(--chip)] flex items-center justify-center">
         <PlusIcon size={18} />

@@ -68,14 +68,14 @@ export default function Campaigns() {
 
   return (
     <div className="page pt-14 pb-24 flex flex-col gap-8">
-      <div className="flex justify-between items-end gap-5 flex-wrap">
-        <div className="flex flex-col gap-2.5">
+      <div className="flex justify-between items-start sm:items-end gap-4 sm:gap-5 sm:flex-wrap">
+        <div className="flex flex-col gap-2.5 min-w-0">
           <h1 className="h1">{filter === 'MY_CAMPAIGNS' ? 'Your campaigns' : 'Campaigns'}</h1>
           <p className="lead">Every campaign is a vault on the escrow contract. Badges come from the creator's wallet score.</p>
         </div>
-        <Link to="/create" className="btn btn-primary btn-lg">
+        <Link to="/create" className="btn btn-primary btn-lg shrink-0 max-sm:w-12 max-sm:px-0">
           <PlusIcon />
-          Launch campaign
+          <span className="max-sm:sr-only">Launch campaign</span>
         </Link>
       </div>
 
@@ -94,7 +94,7 @@ export default function Campaigns() {
       )}
 
       <div className="flex flex-wrap gap-3 items-center justify-between">
-        <div role="group" aria-label="Filter campaigns" className="seg">
+        <div role="group" aria-label="Filter campaigns" className="seg chips">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -108,7 +108,7 @@ export default function Campaigns() {
             </button>
           ))}
         </div>
-        <label className="field-group flex-[0_1_420px] min-w-[240px]">
+        <label className="field-group flex-[0_1_420px] min-w-[240px] max-sm:flex-auto max-sm:w-full">
           <SearchIcon />
           <span className="sr-only">Search campaigns</span>
           <input type="search" placeholder="Search by title or 0x address" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -154,7 +154,7 @@ export default function Campaigns() {
             <section aria-label="Completed and closed" className="flex flex-col gap-4 pt-4">
               <h2 className="m-0 text-[15px] font-semibold text-[var(--ink-2)]">Completed and closed · {closed.length}</h2>
               <div className="card overflow-x-auto">
-                <table className="ledger min-w-[640px]">
+                <table className="ledger ledger-stack min-w-[640px]">
                   <thead>
                     <tr>
                       <th scope="col">Campaign</th>
@@ -169,17 +169,17 @@ export default function Campaigns() {
                       const v = verifications[c.id];
                       return (
                         <tr key={c.id}>
-                          <td>
+                          <td className="max-sm:col-span-2">
                             <Link to={`/campaigns/${c.id}`} className="font-semibold text-[var(--ink)] no-underline hover:underline">
                               {c.title}
                             </Link>
                           </td>
                           <td>{v ? <VerificationBadge badge={v.badge} score={v.score} /> : <span className="text-[var(--ink-3)]">—</span>}</td>
-                          <td className="num">
+                          <td className="num max-sm:col-span-2 max-sm:text-left max-sm:text-[13px]" data-label="Raised">
                             {ethFromWei(c.raisedAmount)} / {ethFromWei(c.goalAmount, 2)} ETH
                           </td>
-                          <td className="num">{ethFromWei(c.disbursedAmount)} ETH</td>
-                          <td className="text-[var(--ink-2)]">{c.isActive ? 'Goal reached' : 'Closed by owner'}</td>
+                          <td className="num max-sm:order-1 max-sm:col-span-2 max-sm:text-left max-sm:text-[13px]" data-label="Disbursed">{ethFromWei(c.disbursedAmount)} ETH</td>
+                          <td className="text-[var(--ink-2)] max-sm:text-[13px] max-sm:text-right">{c.isActive ? 'Goal reached' : 'Closed by owner'}</td>
                         </tr>
                       );
                     })}

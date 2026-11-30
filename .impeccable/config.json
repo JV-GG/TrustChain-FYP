@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-30T13:48:10.829Z",
+        "reason": "User confirmed: Geist is the app's real font (frontend/index.html)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-30T13:48:10.887Z",
+        "reason": "User confirmed: Geist Mono is the app's real mono font (frontend/index.html)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "/private/tmp/claude-501/-Users-jvs-Portfolio-TrustChain-FYP/562cbe0d-e5d9-4ca4-950b-0acdc10371cd/scratchpad/design/project/*.dc.html"
+        ],
+        "createdAt": "2026-11-30T13:48:21.638Z",
+        "reason": "User asked to skip: mockups use the app's real Geist font"
+      }
+    ]
+  }
+}

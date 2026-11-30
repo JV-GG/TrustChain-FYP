@@ -64,12 +64,12 @@ export default function Home() {
           <p className="lead text-lg xl:text-[19px] max-w-[38rem]">
             TrustChain scores every creator's wallet before you donate, holds your ETH in a non-reentrant escrow contract, and records every payout as a public event.
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link to="/campaigns" className="btn btn-primary btn-lg">
+          <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:gap-3">
+            <Link to="/campaigns" className="btn btn-primary btn-lg max-sm:px-3">
               Browse campaigns
-              <ArrowIcon />
+              <ArrowIcon className="max-sm:hidden" />
             </Link>
-            <Link to="/check" className="btn btn-secondary btn-lg">
+            <Link to="/check" className="btn btn-secondary btn-lg max-sm:px-3">
               Check a wallet
             </Link>
           </div>
@@ -81,13 +81,13 @@ export default function Home() {
       <section aria-label="Platform figures" className="border-y border-[var(--rule)] bg-[var(--surface)]">
         <div className="page">
           {/* 1px gaps over a rule-coloured ground draw the dividers, so they stay right when cells stack */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--rule-soft)] -mx-4 sm:-mx-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--rule-soft)] -mx-4 sm:-mx-6">
             <Figure label="Registered campaigns" value={count} note="Read live from the contract" noteAccent />
             <Figure label="Passed risk audit" value={stats.verified} note="Score 25 or below" />
             <Figure label="Held in escrow" value={stats.held.toFixed(2)} unit="ETH" note="Across all vaults" />
-            <div className="bg-[var(--surface)] py-7 px-4 sm:px-6 flex flex-col gap-1.5">
+            <div className="bg-[var(--surface)] py-5 sm:py-7 px-4 sm:px-6 flex flex-col gap-1.5 min-w-0">
               <span className="text-[13px] text-[var(--ink-3)]">Escrow contract</span>
-              <span className="mono text-[17px] font-medium pt-2.5 pb-1.5">{shortAddr(CONTRACT_ADDRESS, 8, 5)}</span>
+              <span className="mono text-[15px] sm:text-[17px] font-medium sm:pt-2.5 sm:pb-1.5 truncate">{shortAddr(CONTRACT_ADDRESS, 8, 5)}</span>
               <a href={`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESS}`} target="_blank" rel="noreferrer" className="link text-[13px]">
                 Verified on Etherscan ↗
               </a>
@@ -96,14 +96,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="page pt-24 pb-6 flex flex-col gap-10">
+      <section className="page pt-16 sm:pt-24 pb-6 flex flex-col gap-6 sm:gap-10">
         <div className="flex flex-col gap-3 max-w-[40rem]">
           <span className="eyebrow">How a donation moves</span>
           <h2 className="h2">Three checks between your wallet and theirs.</h2>
         </div>
-        <div className="grid gap-px bg-[var(--rule)] border border-[var(--rule)] rounded-2xl overflow-hidden" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
+        <div className="rail grid gap-px bg-[var(--rule)] border border-[var(--rule)] rounded-2xl overflow-hidden max-sm:bg-transparent max-sm:border-0 max-sm:rounded-none" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
           {STEPS.map((step, i) => (
-            <div key={step.code} className="bg-[var(--surface)] p-8 xl:p-10 flex flex-col gap-3.5">
+            <div key={step.code} className="bg-[var(--surface)] p-6 sm:p-8 xl:p-10 flex flex-col gap-3.5 max-sm:rounded-2xl max-sm:border max-sm:border-[var(--rule)]">
               <span className="mono text-[13px] text-[var(--ink-3)]">0{i + 1}</span>
               <h3 className="h3">{step.title}</h3>
               <p className="m-0 text-[15px] leading-relaxed text-[var(--ink-2)]">{step.body}</p>
@@ -146,7 +146,7 @@ export default function Home() {
             <p className="lead">No campaigns are raising right now.</p>
           </div>
         ) : (
-          <div className="grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
+          <div className="rail grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
             {/* auto-fit stretches the cards and the tile across the row, however few campaigns are raising */}
             {featured.map((c) => (
               <CampaignCard key={c.id} camp={c} vData={verifications[c.id]} showDescription={false} />
@@ -173,11 +173,11 @@ export default function Home() {
 
 function Figure({ label, value, unit, note, noteAccent }) {
   return (
-    <div className="bg-[var(--surface)] py-7 px-4 sm:px-6 flex flex-col gap-1.5">
+    <div className="bg-[var(--surface)] py-5 sm:py-7 px-4 sm:px-6 flex flex-col gap-1.5 min-w-0">
       <span className="text-[13px] text-[var(--ink-3)]">{label}</span>
-      <span className="text-4xl font-bold tracking-[-0.03em]">
+      <span className="text-[28px] sm:text-4xl font-bold tracking-[-0.03em]">
         {value}
-        {unit && <span className="text-xl text-[var(--ink-2)] ml-1.5">{unit}</span>}
+        {unit && <span className="text-base sm:text-xl text-[var(--ink-2)] ml-1.5">{unit}</span>}
       </span>
       <span className={`text-[13px] ${noteAccent ? 'text-[var(--accent)] font-medium' : 'text-[var(--ink-3)]'}`}>{note}</span>
     </div>

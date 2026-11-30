@@ -342,17 +342,21 @@ export default function AuditDashboard() {
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:flex-nowrap">
           {isCampaignAudit && campaignDetails?.owner && (
-            <Link to={`/audit/${campaignDetails.owner}`} className="btn btn-secondary">Creator's wallet audit</Link>
+            <Link to={`/audit/${campaignDetails.owner}`} className="btn btn-secondary max-sm:flex-1 max-sm:px-2">
+              <span className="max-sm:hidden">Creator's wallet audit</span>
+              <span className="sm:hidden">Creator audit</span>
+            </Link>
           )}
           <a
             href={`https://sepolia.etherscan.io/address/${isCampaignAudit ? CONTRACT_ADDRESS : targetAddress}`}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-secondary"
+            className="btn btn-secondary max-sm:flex-1 max-sm:px-2"
           >
-            View on Etherscan ↗
+            <span className="max-sm:hidden">View on Etherscan ↗</span>
+            <span className="sm:hidden">Etherscan ↗</span>
           </a>
         </div>
       </div>
@@ -369,7 +373,7 @@ export default function AuditDashboard() {
 
           <StatStrip items={stats} />
 
-          <section aria-label="Money in and out" className="card p-6 flex flex-col gap-5">
+          <section aria-label="Money in and out" className="card p-4 sm:p-6 flex flex-col gap-5">
             <div className="flex justify-between items-center gap-3 flex-wrap">
               <h2 className="m-0 text-lg font-semibold tracking-[-0.02em]">Money in and out, by day</h2>
               <div className="flex gap-[18px] text-[13px] text-[var(--ink-2)]">
@@ -387,12 +391,12 @@ export default function AuditDashboard() {
             {chartData.length === 0 ? (
               <p className="m-0 py-12 text-center text-sm text-[var(--ink-3)]">No donations or disbursements to chart yet.</p>
             ) : (
-              <figure className="m-0 h-72 w-full" aria-label={`Daily donations and disbursements across ${chartData.length} days`}>
+              <figure className="m-0 h-56 sm:h-72 w-full" aria-label={`Daily donations and disbursements across ${chartData.length} days`}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 8, right: 8, left: -8, bottom: 0 }} barGap={4} barSize={24}>
                     <CartesianGrid vertical={false} stroke={colors.grid} />
                     <XAxis dataKey="date" stroke={colors.axis} tickLine={false} axisLine={{ stroke: colors.rule }} tick={{ fontSize: 12 }} />
-                    <YAxis stroke={colors.axis} tickLine={false} axisLine={false} tick={{ fontSize: 11, fontFamily: 'Geist Mono, ui-monospace, monospace' }} width={48} />
+                    <YAxis stroke={colors.axis} tickLine={false} axisLine={false} tick={{ fontSize: 11, fontFamily: 'Geist Mono, ui-monospace, monospace' }} width={60} />
                     <Tooltip
                       cursor={{ fill: colors.grid, opacity: 0.5 }}
                       formatter={(value) => [`${Number(value).toFixed(4)} ETH`]}
@@ -416,13 +420,13 @@ export default function AuditDashboard() {
           <section className="flex flex-col gap-3.5">
             <div className="flex justify-between items-center gap-3 flex-wrap">
               <h2 className="h3">Every transaction</h2>
-              <div role="group" aria-label="Filter transactions" className="seg">
+              <div role="group" aria-label="Filter transactions" className="seg max-sm:flex max-sm:w-full max-sm:flex-nowrap">
                 {[
                   ['all', 'All'],
                   ['in', isCampaignAudit ? 'Donations' : 'Incoming'],
                   ['out', isCampaignAudit ? 'Disbursements' : 'Outgoing'],
                 ].map(([id, label]) => (
-                  <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className="seg-item">
+                  <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className="seg-item max-sm:flex-1 max-sm:min-w-0 max-sm:px-1.5 max-sm:text-[13px]">
                     {label}
                   </button>
                 ))}
@@ -432,7 +436,7 @@ export default function AuditDashboard() {
               {rows.length === 0 ? (
                 <p className="m-0 p-8 text-center text-sm text-[var(--ink-3)]">No transactions in this view.</p>
               ) : (
-                <table className="ledger min-w-[680px]">
+                <table className="ledger ledger-stack min-w-[680px]">
                   <thead>
                     <tr>
                       <th scope="col">Date</th>
@@ -445,23 +449,23 @@ export default function AuditDashboard() {
                   <tbody>
                     {rows.map((tx) => (
                       <tr key={tx.hash}>
-                        <td className="text-[var(--ink-2)] whitespace-nowrap">
-                          {tx.date} <span className="text-[var(--ink-3)]">{tx.time}</span>
+                        <td className="text-[var(--ink-2)] whitespace-nowrap max-sm:order-5 max-sm:text-right max-sm:text-[13px]">
+                          {tx.date} <span className="text-[var(--ink-3)] max-sm:hidden">{tx.time}</span>
                         </td>
-                        <td>
+                        <td className="max-sm:order-1">
                           <span className="inline-flex items-center gap-2 font-medium">
                             <span className="w-2 h-2 rounded-sm" style={{ background: tx.type === 'Donation' ? colors.donation : colors.disbursement }} />
                             {tx.type}
                           </span>
                         </td>
-                        <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap">
+                        <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap max-sm:order-4 max-sm:col-span-2">
                           {shortAddr(tx.from)} → {shortAddr(tx.to)}
                         </td>
-                        <td className="num font-semibold whitespace-nowrap">
+                        <td className="num font-semibold whitespace-nowrap max-sm:order-3">
                           {tx.type === 'Donation' ? '+' : '−'}
                           {tx.value.toFixed(4)} ETH
                         </td>
-                        <td>
+                        <td className="max-sm:order-2">
                           <a href={`https://sepolia.etherscan.io/tx/${tx.hash}`} target="_blank" rel="noreferrer" className="link mono text-[13px] font-normal">
                             {shortAddr(tx.hash, 6, 4)} ↗
                           </a>

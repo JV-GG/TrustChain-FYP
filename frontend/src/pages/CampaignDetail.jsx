@@ -463,7 +463,7 @@ export default function CampaignDetail() {
           </span>
         </div>
         <h1 className="h1">{campaign.title}</h1>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--ink-2)]">
+        <div className="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1.5 sm:gap-y-2 text-[13px] sm:text-sm text-[var(--ink-2)]">
           <span>
             Creator{' '}
             <a href={`https://sepolia.etherscan.io/address/${campaign.owner}`} target="_blank" rel="noreferrer" className="mono text-[var(--ink)] no-underline hover:underline">
@@ -617,7 +617,7 @@ export default function CampaignDetail() {
                 <p className="m-0 p-8 text-center text-sm text-[var(--ink-3)]">No transactions for this campaign yet.</p>
               ) : (
                 <div className="max-h-[560px] overflow-y-auto">
-                  <table className="ledger min-w-[560px]">
+                  <table className="ledger ledger-stack min-w-[560px]">
                     <thead>
                       <tr>
                         <th scope="col">Event</th>
@@ -630,23 +630,23 @@ export default function CampaignDetail() {
                     <tbody>
                       {displayTransactions.map((tx) => (
                         <tr key={tx.hash}>
-                          <td>
+                          <td className="max-sm:order-1 max-sm:col-span-2">
                             <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">
                               <span className="w-2 h-2 rounded-sm" style={{ background: EVENT_DOT[tx.type] || 'var(--ink-3)' }} />
                               {tx.type}
                               {tx.isPending && <span className="badge tone-caution text-[11px]">Confirming</span>}
                             </span>
                           </td>
-                          <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap">{shortAddr(tx.from)}</td>
-                          <td className="num font-semibold whitespace-nowrap">
+                          <td className="mono text-[13px] text-[var(--ink-2)] whitespace-nowrap max-sm:order-3">{shortAddr(tx.from)}</td>
+                          <td className="num font-semibold whitespace-nowrap max-sm:order-2">
                             {tx.value > 0 ? `${tx.type === 'Disbursement' ? '−' : '+'}${tx.value.toFixed(4)} ETH` : '—'}
                           </td>
-                          <td>
+                          <td className="max-sm:order-4">
                             <a href={`https://sepolia.etherscan.io/tx/${tx.hash}`} target="_blank" rel="noreferrer" className="link mono text-[13px] font-normal">
                               {shortAddr(tx.hash, 6, 4)} ↗
                             </a>
                           </td>
-                          <td className="num text-[var(--ink-3)] whitespace-nowrap">{tx.date ? timeAgo(tx.date) : '—'}</td>
+                          <td className="num text-[var(--ink-3)] whitespace-nowrap max-sm:order-5 max-sm:text-[13px]">{tx.date ? timeAgo(tx.date) : '—'}</td>
                         </tr>
                       ))}
                     </tbody>

@@ -149,8 +149,8 @@ export default function CreateCampaign() {
               <span id="desc-hint" className="text-[13px] text-[var(--ink-3)]">Donors read this next to your risk score. Name specific costs.</span>
             </div>
 
-            <div className="grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))' }}>
-              <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 items-start">
+              <div className="flex flex-col gap-2 min-w-0 h-full justify-end">
                 <label htmlFor="goal" className="field-label">Funding goal</label>
                 <div className="field-group">
                   <input
@@ -169,7 +169,7 @@ export default function CreateCampaign() {
                   <span className="text-[13px] text-[var(--ink-2)]">≈ {goalUsd}</span>
                 )}
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 min-w-0 h-full justify-end">
                 <label htmlFor="ipfs" className="field-label">
                   IPFS document hash <span className="font-normal text-[var(--ink-3)]">optional</span>
                 </label>
@@ -206,7 +206,7 @@ export default function CreateCampaign() {
               <span className="text-[13px] text-[var(--ink-2)]">
                 Calls <code className="mono text-xs bg-[var(--surface-2)] px-1.5 py-[3px] rounded">createCampaign()</code> · gas paid in Sepolia ETH
               </span>
-              <button type="submit" disabled={busy} className="btn btn-primary btn-xl">
+              <button type="submit" disabled={busy} className="btn btn-primary btn-xl max-sm:w-full">
                 {isPending || isConfirming ? (
                   <>
                     <Spinner />
