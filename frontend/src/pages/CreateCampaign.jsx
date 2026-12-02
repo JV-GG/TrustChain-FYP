@@ -149,8 +149,8 @@ export default function CreateCampaign() {
               <span id="desc-hint" className="text-[13px] text-[var(--ink-3)]">Donors read this next to your risk score. Name specific costs.</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 items-start">
-              <div className="flex flex-col gap-2 min-w-0 h-full justify-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+              <div className="flex flex-col gap-2 min-w-0">
                 <label htmlFor="goal" className="field-label">Funding goal</label>
                 <div className="field-group">
                   <input
@@ -169,7 +169,7 @@ export default function CreateCampaign() {
                   <span className="text-[13px] text-[var(--ink-2)]">≈ {goalUsd}</span>
                 )}
               </div>
-              <div className="flex flex-col gap-2 min-w-0 h-full justify-end">
+              <div className="flex flex-col gap-2 min-w-0">
                 <label htmlFor="ipfs" className="field-label">
                   IPFS document hash <span className="font-normal text-[var(--ink-3)]">optional</span>
                 </label>
@@ -264,7 +264,7 @@ export default function CreateCampaign() {
               <Link to={`/check?address=${address}`} className="link text-sm py-2">See your signals →</Link>
             </div>
 
-            <ol className="m-0 py-[22px] pr-[22px] pl-11 bg-[var(--chip)] rounded-[14px] flex flex-col gap-3 text-sm leading-normal text-[var(--ink-body)]">
+            <ol className="m-0 py-[22px] pr-[22px] pl-11 list-decimal marker:text-[var(--ink-3)] bg-[var(--chip)] rounded-[14px] flex flex-col gap-3 text-sm leading-normal text-[var(--ink-body)]">
               <li>Donations land in the contract's escrow, never your wallet directly.</li>
               <li>
                 Withdraw any amount up to the vault balance with <span className="mono text-[13px]">disburseFunds</span>.
